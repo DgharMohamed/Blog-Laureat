@@ -1,3 +1,12 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dépendances
+/vendor/
+/node_modules/
+
 # Build and Release Folders
 bin-debug/
 bin-release/
