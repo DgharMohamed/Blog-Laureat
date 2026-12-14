@@ -1,67 +1,87 @@
-# Note de Cadrage : Blog des Lauréats
+# Note de cadrage — Blog des Lauréats
 
-> **Projet :** Blog des Lauréats (EFP) | **Phase :** Sprint 0 | **Livrable :** Note de cadrage synthétique
+- **Projet :** Blog des Lauréats
+- **Établissement :** Solicode Tanger
+- **Référent pédagogique :** ESSARRAJ Fouad
+- **Product Owner :** Groupe 1
 
----
+## 1. Contexte et enjeux
 
-## 1. Contexte & Mission Institutionnelle
+Le Blog des Lauréats est une plateforme web destinée à valoriser les parcours professionnels des anciens apprenants de Solicode.
 
-- **Contexte EFP :** Absence d'espace centralisé pour capitaliser et partager les retours d'expérience des anciens stagiaires avec les apprenants actuels.
-- **Mission :** Déployer une plateforme institutionnelle pour valoriser les réussites des lauréats et guider les apprenants dans leur insertion.
-
----
+Elle permettra de centraliser les témoignages, les expériences et les réalisations des lauréats afin de faciliter le partage de connaissances entre les différentes promotions et de renforcer la visibilité de la communauté.
 
 ## 2. Objectifs SMART
 
-- **Spécifique (S) :** Plateforme web pour rédiger, modérer et consulter des articles professionnels de lauréats.
-- **Mesurable (M) :**
-  - $\ge$ 15 articles de référence publiés au lancement.
-  - Temps de chargement < 500 ms.
-  - Interface 100% responsive (mobile, tablette, desktop).
-- **Atteignable (A) :** 2 sprints Scrum courts (80h/sprint) avec tranches fonctionnelles testées de bout en bout.
-- **Réaliste (R) :** Stack maîtrisée : **Laravel, MySQL, Blade, Tailwind CSS, Alpine.js**.
-- **Temporel (T) :**
-  - **Sprint 0 :** Cadrage, maquettage et socle technique.
-  - **Sprint 1 :** Authentification, CRUD articles et espace de modération.
+1. **Objectif spécifique :** concevoir avant la fin du Sprint 0 une plateforme responsive permettant aux visiteurs de consulter les articles et aux lauréats de publier leurs expériences.
+2. **Objectif mesurable :** implémenter et valider au moins les parcours de consultation, de contribution, d'authentification et d'administration grâce aux critères d'acceptation du Product Backlog.
+3. **Objectif atteignable :** organiser le développement en sprints Scrum courts, avec des tâches indépendantes, testées et revues à chaque fin de sprint.
+4. **Objectif réaliste :** réaliser les fonctionnalités avec Laravel, MySQL, Blade, Tailwind CSS, Preline UI, Alpine.js et PHPUnit.
+5. **Objectif temporel :** livrer un MVP fonctionnel à la fin du cycle de développement, après les tests utilisateurs et techniques prévus.
 
----
+## 3. Périmètre du projet
 
-## 3. Matrice de Périmètre (MVP)
+### In-Scope — Fonctionnalités incluses
 
-| In-Scope (Inclus) | Out-of-Scope (Exclu) |
-| :--- | :--- |
-| Consultation des articles par catégorie | Messagerie instantanée en direct (Live chat) |
-| Recherche textuelle d'articles | Paiement et monétisation en ligne |
-| Espace d'administration & modération | Réseau social complexe (followers, feed algorithmique) |
-| Authentification sécurisée | Application mobile native (iOS / Android) |
-| Gestion des statuts (*Brouillon*, *En attente*, *Publié*, *Rejeté*) | |
-| Profils des lauréats (bio, parcours, liens pro) | |
+- Consultation et recherche des articles.
+- Filtrage des articles par catégories.
+- Consultation des profils des lauréats.
+- Authentification et gestion des profils.
+- Création, modification et soumission des articles.
+- Administration des utilisateurs, des catégories et des publications.
+- Modération et gestion des statuts des articles.
+- Fourniture des API nécessaires aux fonctionnalités prévues.
+- Réalisation de tests unitaires et fonctionnels avec PHPUnit.
 
----
+### Out-of-Scope — Fonctionnalités exclues
 
-## 4. Parties Prenantes
+- Messagerie instantanée.
+- Paiement et abonnements en ligne.
+- Applications mobiles natives.
+- Réseau social complexe.
+- Recommandations par intelligence artificielle.
+- Synchronisation avec des plateformes externes.
 
-- **Product Owner (Groupe 1) :** Définition de la vision produit et validation des livrables de sprint.
-- **Développeurs :** Conception technique, développement, tests et intégration.
-- **Formateurs Référents (Lead Trainers) :** Encadrement méthodologique, revues de code et validation d'architecture.
-- **Visiteurs Publics & Apprenants :** Consultation des contenus, recherche et exploitation des retours d'expérience.
+Toute modification du périmètre devra être validée par le Product Owner.
 
----
+## 4. Parties prenantes
 
-## 5. Risques & Stratégies d'Atténuation
+- **Product Owner — Groupe 1 :** recueillir les besoins, définir les priorités et valider les fonctionnalités.
+- **Équipe de développement :** concevoir, développer, intégrer et tester la plateforme.
+- **Référent pédagogique :** encadrer le projet, accompagner l'équipe et participer aux revues.
+- **Visiteurs :** consulter les articles et découvrir les lauréats.
+- **Lauréats contributeurs :** partager leurs parcours et leurs expériences professionnelles.
 
-| Risque Identifié | Impact | Stratégie d'Atténuation |
-| :--- | :---: | :--- |
-| **Disponibilité du contenu** (Retard de rédaction des lauréats) | Élevé | Fourniture de templates d'articles et injection de données témoins (*seeders*) dès le Sprint 0. |
-| **Respect des délais de sprint** (Dépassement du planning Scrum) | Élevé | Découpage en User Stories indépendantes, priorisation MoSCoW (*Must Have*) et Daily Stand-ups. |
+## 5. Contraintes et facteurs clés de succès
 
----
+### Contraintes techniques
 
-## 6. Contraintes d'Accessibilité & Ergonomie
+- Laravel, MySQL, Blade, Tailwind CSS, Preline UI, Alpine.js et PHPUnit.
 
-- **Contraste visuel :** Respect strict des règles de contraste (normes WCAG niveau AA).
-- **Mobile-first :** Ergonomie assurant une lisibilité et navigation exemplaires sur smartphones.
-- **Sémantique :** Balisage HTML5 sémantique garantissant le bon fonctionnement des lecteurs d'écran.
+### Contraintes organisationnelles
 
+- Respect des sprints, des priorités du Product Backlog et des délais de validation.
 
----
+### Contraintes réglementaires
+
+- Protection des données personnelles conformément à la loi marocaine 09-08 et aux obligations applicables.
+
+### Accessibilité
+
+- Interface responsive, navigation au clavier, contrastes adaptés et HTML sémantique, en référence aux WCAG 2.2.
+
+### Facteurs cles de succes
+
+- Simplicité d'utilisation.
+- Qualité des contenus publiés.
+- Fluidité de la modération.
+- Performance et sécurité de la plateforme.
+
+## 6. Risques et stratégies d'atténuation
+
+| Risque | Stratégie d'atténuation |
+| --- | --- |
+| Indisponibilité des contenus | Anticiper la collecte des articles et préparer des données de démonstration. |
+| Retard des sprints | Prioriser les fonctionnalités, décomposer les tâches et suivre l'avancement. |
+| Évolution du périmètre | Faire valider toute modification par le Product Owner avant sa mise en œuvre. |
+| Problèmes de sécurité | Protéger les accès, sécuriser les mots de passe et contrôler les autorisations. |
