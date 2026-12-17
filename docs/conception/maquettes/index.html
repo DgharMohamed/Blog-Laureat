@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog des Lauréats | Solicode Tanger</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased" x-data="blogApp()">
+
+    <!-- NAVBAR -->
+    <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200">
+        <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 shrink-0">
+                <span class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+                    BL
+                </span>
+                <div>
+                    <span class="block font-bold text-lg leading-tight text-slate-900">Blog des Lauréats</span>
+                    <span class="block text-xs text-slate-500">Communauté Solicode Tanger</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:block w-72">
+                <input
+                    type="search"
+                    x-model="search"
+                    placeholder="Rechercher un article..."
+                    aria-label="Rechercher un article"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                >
+            </div>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#" class="text-indigo-600 font-semibold">Accueil</a>
+                <a href="#articles" class="hover:text-indigo-600 transition">Articles</a>
+                <a href="#about" class="hover:text-indigo-600 transition">À propos</a>
+                <a href="#login" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-indigo-700 transition">
+                    Espace Lauréat →
+                </a>
+            </div>
+
+            <button
+                type="button"
+                @click="mobileMenu = !mobileMenu"
+                class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700"
+                aria-label="Ouvrir le menu">
+                ☰
+            </button>
+        </nav>
+
+        <!-- MENU MOBILE -->
+        <div x-show="mobileMenu" x-transition style="display:none" class="md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
+            <a href="#" @click="mobileMenu = false" class="block text-sm font-semibold text-indigo-600">Accueil</a>
+            <a href="#articles" @click="mobileMenu = false" class="block text-sm text-slate-700">Articles</a>
+            <a href="#about" @click="mobileMenu = false" class="block text-sm text-slate-700">À propos</a>
+            <a href="#login" class="block text-center bg-indigo-600 text-white py-2.5 rounded-xl text-sm font-semibold">
+                Espace Lauréat
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="bg-indigo-950 text-white">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+            <div class="max-w-3xl">
+                <span class="inline-block bg-indigo-900 text-indigo-200 px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
+                    Communauté des Lauréats Solicode
+                </span>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-5">
+                    Partagez votre expérience.
+                    <span class="text-indigo-300">Inspirez les apprenants.</span>
+                </h1>
+                <p class="text-indigo-200 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
+                    Retrouvez les conseils, retours de stage et guides pratiques publiés par les anciens apprenants de Solicode Tanger.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#articles" class="bg-white text-indigo-950 px-6 py-3 rounded-xl font-semibold hover:bg-indigo-50 transition">
+                        Explorer les articles →
+                    </a>
+                    <a href="#about" class="border border-indigo-700 text-white px-6 py-3 rounded-xl font-medium hover:bg-indigo-900 transition">
+                        À propos du blog
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6 border-t border-indigo-800/80 mt-12 pt-8 max-w-lg">
+                <div>
+                    <p class="text-2xl md:text-3xl font-bold">150+</p>
+                    <p class="text-indigo-300 text-xs md:text-sm mt-1">Lauréats</p>
+                </div>
+                <div>
+                    <p class="text-2xl md:text-3xl font-bold">50+</p>
+                    <p class="text-indigo-300 text-xs md:text-sm mt-1">Articles</p>
+                </div>
+                <div>
+                    <p class="text-2xl md:text-3xl font-bold">4</p>
+                    <p class="text-indigo-300 text-xs md:text-sm mt-1">Catégories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLES & FILTRES -->
+    <main id="articles" class="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Derniers articles</h2>
+                <p class="text-slate-500 text-sm md:text-base mt-1">Filtrez par catégorie ou recherchez par mot-clé.</p>
+            </div>
+
+            <div class="w-full md:w-80">
+                <input
+                    type="search"
+                    x-model="search"
+                    placeholder="Rechercher par titre, auteur..."
+                    aria-label="Filtrer les articles par mot-clé"
+                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                >
+            </div>
+        </div>
+
+        <!-- BARRE DE FILTRES -->
+        <div class="flex gap-2.5 overflow-x-auto pb-3 mb-8">
+            <template x-for="category in categories" :key="category">
+                <button
+                    type="button"
+                    @click="activeCategory = category"
+                    :class="activeCategory === category
+                        ? 'bg-indigo-600 text-white shadow-sm'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-400'"
+                    class="px-4 py-2.5 rounded-xl whitespace-nowrap text-sm font-medium transition"
+                    x-text="category">
+                </button>
+            </template>
+        </div>
+
+        <!-- GRILLE DES ARTICLES -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template x-for="article in filteredArticles" :key="article.id">
+                <article
+                    @click="selectedArticle = article"
+                    class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition overflow-hidden cursor-pointer flex flex-col">
+                    <div class="relative bg-indigo-100 h-48">
+                        <img :src="article.image" :alt="article.title" class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold"
+                            :class="article.color"
+                            x-text="article.category">
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 mb-2" x-text="article.date + ' • ' + article.readTime"></p>
+                            <h3 class="text-lg font-semibold text-slate-900 mb-2" x-text="article.title"></h3>
+                            <p class="text-sm text-slate-500 leading-relaxed mb-5" x-text="article.description"></p>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center" x-text="article.author.charAt(0)"></span>
+                                <span class="text-sm font-medium text-slate-700" x-text="article.author"></span>
+                            </div>
+                            <span class="text-sm font-semibold text-indigo-600">Lire →</span>
+                        </div>
+                    </div>
+                </article>
+            </template>
+        </div>
+
+        <!-- ÉTAT VIDE -->
+        <div x-show="filteredArticles.length === 0" style="display:none" class="text-center py-16 bg-white rounded-2xl border border-slate-200 mt-6">
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Aucun article trouvé</h3>
+            <p class="text-sm text-slate-500 mb-5">Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+            <button
+                type="button"
+                @click="search = ''; activeCategory = 'Tous'"
+                class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">
+                Réinitialiser
+            </button>
+        </div>
+    </main>
+
+    <!-- MODALE DE LECTURE RAPIDE -->
+    <div
+        x-show="selectedArticle"
+        x-transition
+        @click.self="selectedArticle = null"
+        @keydown.escape.window="selectedArticle = null"
+        style="display:none"
+        class="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
+            <div class="relative bg-indigo-100 h-56">
+                <img :src="selectedArticle?.image" :alt="selectedArticle?.title || ''" class="w-full h-full object-cover">
+                <button
+                    type="button"
+                    @click="selectedArticle = null"
+                    aria-label="Fermer la modale"
+                    class="absolute top-3 right-3 bg-white text-slate-700 w-9 h-9 rounded-full font-bold shadow">
+                    ×
+                </button>
+            </div>
+            <div class="p-6 md:p-8">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" :class="selectedArticle?.color" x-text="selectedArticle?.category"></span>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2" x-text="selectedArticle?.title"></h2>
+                <p class="text-xs text-slate-500 mb-5" x-text="selectedArticle?.author + ' • ' + selectedArticle?.date + ' • ' + selectedArticle?.readTime"></p>
+                <p class="text-base text-slate-600 leading-relaxed mb-6" x-text="selectedArticle?.content"></p>
+                <button
+                    type="button"
+                    @click="selectedArticle = null"
+                    class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="about" class="bg-indigo-950 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-lg font-bold mb-2">Blog des Lauréats</h3>
+                <p class="text-sm text-indigo-200 leading-relaxed">
+                    Plateforme communautaire dédiée au partage d’expériences entre lauréats et apprenants de Solicode Tanger.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-sm font-bold uppercase tracking-wider mb-3 text-indigo-200">Navigation</h3>
+                <ul class="space-y-2 text-sm text-indigo-200">
+                    <li><a href="#" class="hover:text-white">Accueil</a></li>
+                    <li><a href="#articles" class="hover:text-white">Articles</a></li>
+                    <li><a href="#login" class="hover:text-white">Espace Lauréat</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-sm font-bold uppercase tracking-wider mb-3 text-indigo-200">Établissement</h3>
+                <p class="text-sm text-indigo-200">Solicode Tanger — OFPPT<br>Promotion 2026 / 2027</p>
+            </div>
+        </div>
+        <div class="border-t border-indigo-900 text-center py-5 text-xs text-indigo-300">
+            © 2026 Blog des Lauréats — Solicode Tanger
+        </div>
+    </footer>
+
+    <script>
+        function blogApp() {
+            return {
+                mobileMenu: false,
+                search: '',
+                activeCategory: 'Tous',
+                selectedArticle: null,
+                categories: [
+                    'Tous',
+                    'Conseils Carrière',
+                    'Tutoriels Laravel',
+                    'Insertion Professionnelle',
+                    'Architecture & Bonnes Pratiques'
+                ],
+                articles: [
+                    {
+                        id: 1,
+                        title: 'Comment réussir son entretien technique ?',
+                        category: 'Conseils Carrière',
+                        color: 'bg-blue-100 text-blue-700',
+                        description: 'Les points essentiels pour préparer ses réponses et présenter ses projets.',
+                        content: 'Pour réussir un entretien technique, maîtrisez les bases du langage, expliquez clairement l’architecture de vos projets et montrez votre capacité à résoudre des problèmes étape par étape.',
+                        author: 'Youssef',
+                        date: '10 Décembre 2026',
+                        readTime: '4 min',
+                        image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800'
+                    },
+                    {
+                        id: 2,
+                        title: 'Débuter avec Laravel 13 proprement',
+                        category: 'Tutoriels Laravel',
+                        color: 'bg-red-100 text-red-700',
+                        description: 'Comprendre les routes, contrôleurs, vues Blade et migrations MySQL.',
+                        content: 'Laravel facilite le développement structuré grâce au routage clair, à Eloquent ORM et aux vues Blade. Commencez par séparer les contrôleurs de la logique métier dans des classes Service.',
+                        author: 'Sara',
+                        date: '08 Décembre 2026',
+                        readTime: '6 min',
+                        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800'
+                    },
+                    {
+                        id: 3,
+                        title: 'Réussir son premier stage en entreprise',
+                        category: 'Insertion Professionnelle',
+                        color: 'bg-green-100 text-green-700',
+                        description: 'Préparer son CV, son GitHub et s’intégrer dans une équipe agile.',
+                        content: 'Soignez votre profil GitHub avec des README clairs, posez des questions précises lors des Daily Scrums et documentez votre avancement chaque semaine.',
+                        author: 'Amine',
+                        date: '05 Décembre 2026',
+                        readTime: '5 min',
+                        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800'
+                    },
+                    {
+                        id: 4,
+                        title: 'Organiser son code avec Contrôleur + Service',
+                        category: 'Architecture & Bonnes Pratiques',
+                        color: 'bg-purple-100 text-purple-700',
+                        description: 'Garder des contrôleurs simples et des services réutilisables et testables.',
+                        content: 'En plaçant la logique métier dans une classe Service, vos contrôleurs restent légers et vos tests PHPUnit deviennent beaucoup plus simples à écrire et à maintenir.',
+                        author: 'Omar',
+                        date: '02 Décembre 2026',
+                        readTime: '5 min',
+                        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800'
+                    }
+                ],
+                get filteredArticles() {
+                    const term = this.search.toLowerCase().trim();
+                    return this.articles.filter(article => {
+                        const matchCategory = this.activeCategory === 'Tous' || article.category === this.activeCategory;
+                        const matchSearch =
+                            article.title.toLowerCase().includes(term) ||
+                            article.description.toLowerCase().includes(term) ||
+                            article.category.toLowerCase().includes(term) ||
+                            article.author.toLowerCase().includes(term);
+                        return matchCategory && matchSearch;
+                    });
+                }
+            };
+        }
+    </script>
+</body>
+</html>
