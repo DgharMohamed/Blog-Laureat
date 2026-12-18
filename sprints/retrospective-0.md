@@ -1,31 +1,38 @@
 # Rétrospective 0 — Blog des Lauréats
 
+## 1. Identification
+
 - **Projet :** Blog des Lauréats
-- **Sprint :** Sprint 0
+- **Sprint :** Sprint 0 — Cadrage, Design et Socle Laravel
+- **Apprenant :** Dghar Mohamed
 
----
+## 2. Bilan du Sprint (Les 4 points clés)
 
-## 1. Bilan du Sprint
+- **Ce qui a bien fonctionné :**
+  - La progression entre le cadrage, les cartes d’empathie, les Personas, le User Flow et la maquette HTML a permis de valider le design avant de coder.
+  - L’installation de Laravel 13 avec MySQL (`blog_laureats` et `blog_laureats_test`) et les premiers tests PHPUnit ont sécurisé la base technique dès le départ.
+- **Ce qui a posé difficulté :**
+  - Quelques lenteurs et blocages techniques lors de l’installation des dépendances Composer et Vite sur le poste local.
+  - La configuration par défaut de `phpunit.xml` utilisait SQLite en mémoire ; il a fallu l’adapter pour utiliser `.env.testing` sous MySQL.
+- **Ce que j’ai appris :**
+  - Rédiger des fiches simples, vérifier les liens relatifs et préparer le User Flow et l’UI Kit avant le code fait gagner beaucoup de temps.
+  - Conserver le dossier natif `src/tests/` simplifie l’exécution des tests avec PHPUnit et VS Code Test Explorer.
+- **Opportunités d’amélioration :**
+  - Écrire systématiquement les tests Feature et Unit dès chaque nouvelle fonctionnalité ajoutée en Sprint 1.
 
-### Ce qui a bien fonctionné
-- Enchaînement clair entre le cadrage, l’analyse (Empathie / Personas), le User Flow et la maquette HTML responsive.
-- Mise en place d’un environnement Laravel 13 relié à deux bases MySQL séparées (`blog_laureats` et `blog_laureats_test`).
-- Exécution des premiers tests automatisés PHPUnit (`php artisan test` au vert).
+## 3. Plan d’actions concrètes pour le Sprint 1
 
-### Ce qui a posé difficulté
-- Quelques blocages techniques lors de l’installation de Composer/Vite et de la configuration du mot de passe MySQL local.
-- Nécessité d’adapter `phpunit.xml` pour qu’il utilise bien `.env.testing` sous MySQL au lieu de SQLite en mémoire.
+- **Action 1 — Contrôler les documents et les liens :**
+  - **Responsable :** Dghar Mohamed.
+  - **Critère de réussite :** des documents simples, lisibles et sans aucun lien relatif cassé lors de la Sprint Review 1.
+- **Action 2 — Tester chaque route et règle métier avec PHPUnit :**
+  - **Responsable :** Dghar Mohamed.
+  - **Critère de réussite :** garder les contrôleurs légers, isoler la logique dans des services et couvrir chaque cas normal et erreur `404` par un test au vert.
+- **Action 3 — Commiter et vérifier régulièrement :**
+  - **Responsable :** Dghar Mohamed.
+  - **Critère de réussite :** exécuter `php artisan test` et `npm run build` puis faire un commit clair après chaque tâche terminée.
 
-### Ce que j’ai appris
-- Préparer le User Flow et l’UI Kit avant de coder rend la conception des vues beaucoup plus rapide.
-- Vérifier tôt la configuration de test (`.env.testing` et `phpunit.xml`) évite les erreurs en fin de Sprint.
+## 4. Règles retenues pour le Sprint 1
 
----
-
-## 2. Plan d’actions pour le Sprint 1
-
-| Action concrète | Objectif | Critère de réussite |
-| --- | --- | --- |
-| **1. Écrire les tests Feature dès chaque nouvelle route** | Vérifier automatiquement chaque fonctionnalité livrée en Sprint 1 (à partir de `US-01`). | Chaque nouvelle route ou page dispose d’un test PHPUnit qui passe au vert. |
-| **2. Commiter et pousser régulièrement après chaque étape** | Garder un historique propre sur Git et éviter d’accumuler les fichiers en attente. | Un commit clair par tâche/séquence sur la branche du Sprint. |
-| **3. Vérifier chaque page sur mobile et ordinateur avant la Review** | Maintenir la qualité responsive de l’UI Kit tout au long du Sprint 1. | Aucun débordement visuel détecté lors de la Sprint Review 1. |
+- Respecter l’ordre Scrum (réalisation des tâches puis bilan en fin de sprint).
+- Toujours vérifier `php artisan test` et le rendu responsive (mobile et ordinateur) avant de valider une User Story.
