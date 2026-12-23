@@ -39,7 +39,7 @@ style: |
 - **Learner** : Dghar Mohamed
 - **Supervisor** : ES-SARRAJ Fouad
 - **Institution** : Solicode Tanger
-- **Field** : Web Developmentwhy slides on presentayion folder are duplicate d
+- **Field** : Web Development
 - **Competency** : Develop a complete web application
 - **Date** : 2026-11-20
 
