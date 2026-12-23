@@ -80,5 +80,11 @@
                 </div>
             @endforelse
         </div>
+
+        @if ($articles->hasPages())
+            <div class="mt-10 border-t border-slate-200 pt-6">
+                {{ $articles->links() }}
+            </div>
+        @endif
     </section>
 @endsection
