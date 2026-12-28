@@ -11,47 +11,45 @@ Le diagramme de cas d’utilisation présente les acteurs du Blog des Lauréats 
 ## Diagramme
 
 ```mermaid
-flowchart LR
-    Apprenant["👤<br/><b>Apprenant</b>"]
-    Laureat["👤<br/><b>Lauréat</b>"]
-    Admin["👤<br/><b>Administrateur</b>"]
+usecase
+direction LR
 
-    subgraph System ["Blog des Lauréats"]
-        direction TB
+actor Apprenant("Apprenant")
+actor Laureat("Lauréat")
+actor Admin("Administrateur")
 
-        subgraph Consultation ["Consultation des articles"]
-            UC_Liste(["Consulter la liste des articles"])
-            UC_Detail(["Lire le détail d'un article"])
-        end
+systemBoundary Consultation["Blog des Lauréats — Consultation des articles"]
+    UC_Liste("Consulter la liste des articles")
+    UC_Detail("Lire le détail d'un article")
+end
 
-        subgraph Redaction ["Rédaction des articles"]
-            UC_Rediger(["Rédiger un article"])
-            UC_Publier(["Publier ou dépublier un article"])
-            UC_Modifier(["Modifier un article"])
-            UC_Supprimer(["Supprimer un article"])
-        end
+systemBoundary Redaction["Blog des Lauréats — Rédaction des articles"]
+    UC_Rediger("Rédiger un article")
+    UC_Publier("Publier ou dépublier un article")
+    UC_Modifier("Modifier un article")
+    UC_Supprimer("Supprimer un article")
+end
 
-        subgraph Administration ["Administration"]
-            UC_Categories(["Gérer les catégories"])
-            UC_Moderer(["Modérer les articles"])
-        end
-    end
+systemBoundary Administration["Blog des Lauréats — Administration"]
+    UC_Categories("Gérer les catégories")
+    UC_Moderer("Modérer les articles")
+end
 
-    Apprenant --- UC_Liste
-    Apprenant --- UC_Detail
+Apprenant -- UC_Liste
+Apprenant -- UC_Detail
 
-    Laureat --- UC_Liste
-    Laureat --- UC_Detail
-    Laureat --- UC_Rediger
-    Laureat --- UC_Publier
-    Laureat --- UC_Modifier
-    Laureat --- UC_Supprimer
+Laureat -- UC_Liste
+Laureat -- UC_Detail
+Laureat -- UC_Rediger
+Laureat -- UC_Publier
+Laureat -- UC_Modifier
+Laureat -- UC_Supprimer
 
-    Admin --- UC_Categories
-    Admin --- UC_Moderer
+Admin -- UC_Categories
+Admin -- UC_Moderer
 
-    UC_Detail -.->|«include»| UC_Liste
-    UC_Publier -.->|«include»| UC_Rediger
+UC_Detail ..> : include UC_Liste
+UC_Publier ..> : include UC_Rediger
 ```
 
 _Figure : Cas d’utilisation du Blog des Lauréats._

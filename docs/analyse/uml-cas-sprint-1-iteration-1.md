@@ -3,21 +3,23 @@
 Ce diagramme se concentre exclusivement sur le périmètre livré au **Sprint 1** autour de **US-01 — Lire un article publié complet**.
 
 ```mermaid
-flowchart LR
-    V(["Visiteur / Lecteur"])
+usecase
+direction LR
 
-    subgraph S1["Périmètre Sprint 1 — US-01"]
-        UC1(("Consulter la page d'accueil<br/>(articles publiés)"))
-        UC2(("Parcourir la pagination"))
-        UC3(("Ouvrir un article publié complet"))
-        UC4(("Afficher la page 404<br/>(absent / brouillon / en attente / archivé)"))
-    end
+actor V("Visiteur / Lecteur")
 
-    V --> UC1
-    UC1 -.->|"«extend»"| UC2
-    V --> UC3
-    UC1 -.->|"lien route()"| UC3
-    UC3 -.->|"«extend»"| UC4
+systemBoundary S1["Périmètre Sprint 1 — US-01"]
+    UC1("Consulter la page d'accueil (articles publiés)")
+    UC2("Parcourir la pagination")
+    UC3("Ouvrir un article publié complet")
+    UC4("Afficher la page 404 (absent / brouillon / en attente / archivé)")
+end
+
+V -- UC1
+V -- UC3
+UC2 ..> : extend UC1
+UC1 -- "lien route()" --> UC3
+UC4 ..> : extend UC3
 ```
 
 ## Traçabilité Sprint 1
