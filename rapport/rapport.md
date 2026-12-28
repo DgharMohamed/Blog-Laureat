@@ -141,7 +141,7 @@ Le diagramme de cas d’utilisation présente les acteurs du Blog des Lauréats 
 ## Diagramme
 
 ```mermaid
-usecase
+usecase-beta
 direction LR
 
 actor Apprenant("Apprenant")

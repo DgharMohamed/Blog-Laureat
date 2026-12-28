@@ -1,12 +1,17 @@
 # Diagramme de cas d'utilisation — Acteur Visiteur (Itération 1)
 
-Ce diagramme représente les fonctionnalités accessibles à l'acteur **Visiteur / Lecteur** sur l'ensemble de l'application (périmètre cible de l'Epic 1 — *Lecture & Recherche*, avec mise en évidence de `US-01`).
+- **Phase :** Analyse
+- **Acteur :** `Visiteur / Apprenant (Youssef)`
+- **Itération du diagramme :** Itération 1 *(aucune itération précédente)*.
+- **Contexte associé :** [uml-contexte-iteration-1.md](./uml-contexte-iteration-1.md).
+
+Ce diagramme représente les fonctionnalités accessibles à l'acteur **Visiteur / Apprenant (Youssef)** sur l'ensemble de l'application (périmètre cible de l'Epic 1 — *Lecture & Recherche*, avec mise en évidence de `US-01`).
 
 ```mermaid
-usecase
+usecase-beta
 direction LR
 
-actor V("Visiteur / Lecteur")
+actor Visiteur("Visiteur / Apprenant (Youssef)")
 
 systemBoundary BLOG["Blog des Lauréats — Espace Public"]
     UC1("Lister les articles publiés (paginés)")
@@ -16,11 +21,11 @@ systemBoundary BLOG["Blog des Lauréats — Espace Public"]
     UC5("Rechercher par mot-clé (Sprints suivants)")
 end
 
-V -- UC1
-V -- UC2
+Visiteur -- UC1
+Visiteur -- UC2
 UC3 ..> : extend UC2
-V -- UC4
-V -- UC5
+Visiteur -- UC4
+Visiteur -- UC5
 ```
 
 ## Règles métier associées

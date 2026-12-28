@@ -3,7 +3,7 @@
 Ce diagramme délimite le périmètre du **Blog des Lauréats** lors de l'Itération 1 (`US-01` — consultation publique des articles publiés).
 
 ```mermaid
-usecase
+usecase-beta
 direction LR
 
 actor V("Visiteur / Lecteur (Apprenant Solicode)")
