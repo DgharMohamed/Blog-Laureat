@@ -1,49 +1,33 @@
-# Diagramme de classes statique — Itération 1
+# Modélisation — Phase Conception : Diagramme de classes statique (Itération 1)
 
-Ce diagramme modélise la structure statique retenue pour le **Sprint 1** (`US-01`), alignée sur l'architecture **MVC + Couche Service** ([ADR-01](../architecture/adr-01-consultation-article.md)).
+- **Itération du diagramme :** Itération 1 *(introduite au Sprint 1)*.
+- **Itération précédente :** Aucune *(première modélisation statique issue des besoins de `US-01` et de [l'ADR-01](../architecture/adr-01-consultation-article.md))*.
+- **Périmètre :** Vue **statique** du domaine métier (*aucune classe technique Contrôleur/Service ; la vue dynamique des échanges entre composants relève du diagramme de séquence*).
+
+## 1. Diagramme de classes statique (Itération 1)
 
 ```mermaid
 classDiagram
-    class HomeController {
-        -ArticleService articleService
-        +__construct(ArticleService articleService)
-        +index() View
-    }
-
-    class ArticleController {
-        -ArticleService articleService
-        +__construct(ArticleService articleService)
-        +show(string slug) View
-    }
-
-    class ArticleService {
-        +int DEFAULT_PER_PAGE = 6
-        +getPublishedArticlesPaginated(int perPage) LengthAwarePaginator
-        +getPublishedArticleBySlug(string slug) Article
-    }
-
     class Article {
         +int id
         +string title
         +string slug
         +string author_name
         +string category
-        +array|null tags
-        +string content
+        +json tags
+        +text content
         +string status
-        +Carbon|null published_at
-        +Carbon created_at
-        +Carbon updated_at
-        +scopePublished(Builder query) Builder
-        +getReadingTimeMinutesAttribute() int
+        +datetime published_at
+        +datetime created_at
+        +datetime updated_at
     }
-
-    HomeController --> ArticleService : délègue
-    ArticleController --> ArticleService : délègue
-    ArticleService ..> Article : interroge
 ```
 
-## Valeurs du champ `status`
+## 2. Règles structurelles et valeurs du champ `status`
+
+- Un `Article` possède un identifiant unique `id`, un `slug` unique utilisé dans l'URL (`/articles/{slug}`), un `status` indexé (défaut : `brouillon`) et un `published_at` nullable indexé.
+- `tags` est stocké en JSON nullable (casté en `array` dans `Article.php`).
+- Le temps de lecture (`reading_time_minutes`, `>= 1`) est calculé dynamiquement par un accesseur sur le modèle `Article` (non stocké en base).
 
 | Valeur stockée | Libellé | Visible publiquement ? |
 | --- | --- | --- |
@@ -52,4 +36,4 @@ classDiagram
 | `publie` | Publié | **Oui** (si `published_at` non nul) |
 | `archive` | Archivé | Non (`404`) |
 
-> **Note d'évolution** : dans les prochains sprints, `author_name`, `category` et `tags` pourront être normalisés en entités dédiées (`User`, `Category`, `Tag`) tout en conservant le contrat de `ArticleService`.
+> **Note d'évolution** : dans les prochains sprints, ce diagramme évoluera en nouvelle itération lorsque `author_name`, `category` et `tags` seront normalisés en entités métier dédiées (`User`, `Category`, `Tag`).
