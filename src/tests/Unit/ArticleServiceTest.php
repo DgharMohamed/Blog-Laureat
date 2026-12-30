@@ -79,4 +79,13 @@ class ArticleServiceTest extends TestCase
 
         $this->articleService->getPublishedArticleBySlug('slug-inexistant');
     }
+
+    public function test_calculate_reading_time_at_200_words_per_minute(): void
+    {
+        $shortContent = implode(' ', array_fill(0, 50, 'laravel'));
+        $longContent = implode(' ', array_fill(0, 450, 'laravel'));
+
+        $this->assertSame(1, $this->articleService->calculateReadingTime($shortContent));
+        $this->assertSame(3, $this->articleService->calculateReadingTime($longContent));
+    }
 }
